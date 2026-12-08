@@ -1,0 +1,150 @@
+{
+  "entities": {
+    "DailyTask": {
+      "title": "DailyTask",
+      "description": "A user's daily task item scheduled for a specific calendar date with priority, time block, category, duration estimate, and focus tracking.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching the parent user document."
+        },
+        "title": {
+          "type": "string",
+          "description": "Concise task title (1 to 160 characters)."
+        },
+        "notes": {
+          "type": "string",
+          "description": "Optional additional details or checklist notes (up to 500 characters)."
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Calendar date in YYYY-MM-DD format."
+        },
+        "completed": {
+          "type": "boolean",
+          "description": "Whether the task has been completed."
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["HIGH", "MEDIUM", "LOW"],
+          "description": "Task urgency level."
+        },
+        "timeBlock": {
+          "type": "string",
+          "enum": ["MORNING", "AFTERNOON", "EVENING", "ANYTIME"],
+          "description": "Preferred part of the day to complete the task."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["WORK", "PERSONAL", "HEALTH", "LEARNING", "ERRANDS"],
+          "description": "Life area category for visual grouping."
+        },
+        "estimatedMinutes": {
+          "type": "integer",
+          "description": "Estimated effort in minutes (5 to 480)."
+        },
+        "focusMinutesSpent": {
+          "type": "integer",
+          "description": "Total focused minutes logged via the focus timer (0 to 1440)."
+        },
+        "completedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Optional server timestamp set via FieldValue.serverTimestamp() when completed."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-modified timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "dateKey",
+        "completed",
+        "priority",
+        "timeBlock",
+        "category",
+        "estimatedMinutes",
+        "focusMinutesSpent",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "DailyHabit": {
+      "title": "DailyHabit",
+      "description": "A recurring daily habit with streak tracking and daily check-in status.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "Authenticated owner UID matching the parent user document."
+        },
+        "title": {
+          "type": "string",
+          "description": "Habit name (1 to 120 characters)."
+        },
+        "timeBlock": {
+          "type": "string",
+          "enum": ["MORNING", "AFTERNOON", "EVENING", "ANYTIME"],
+          "description": "Preferred time of day."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["WORK", "PERSONAL", "HEALTH", "LEARNING", "ERRANDS"],
+          "description": "Life area category."
+        },
+        "estimatedMinutes": {
+          "type": "integer",
+          "description": "Typical duration in minutes (5 to 240)."
+        },
+        "streakCount": {
+          "type": "integer",
+          "description": "Current consecutive days completed (0 to 10000)."
+        },
+        "lastCompletedDateKey": {
+          "type": "string",
+          "description": "Date key (YYYY-MM-DD) when this habit was last completed, or empty string if never completed."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp set via FieldValue.serverTimestamp()."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-modified timestamp set via FieldValue.serverTimestamp()."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "timeBlock",
+        "category",
+        "estimatedMinutes",
+        "streakCount",
+        "lastCompletedDateKey",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/DailyTask" },
+      "description": "User-scoped daily tasks collection."
+    },
+    "/users/{userId}/habits/{habitId}": {
+      "schema": { "$ref": "#/entities/DailyHabit" },
+      "description": "User-scoped recurring daily habits collection."
+    }
+  }
+}

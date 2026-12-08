@@ -1,0 +1,6 @@
+{
+  "name": "DayFlow",
+  "description": "A smooth, efficient daily task manager with priority focus, progress rings, recurring daily habits, and real-time cloud sync.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
